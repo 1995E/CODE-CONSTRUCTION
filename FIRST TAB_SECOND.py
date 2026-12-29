@@ -111,7 +111,7 @@ if uploaded_materials is not None and uploaded_prices is not None:
         # Group by plant to determine total_plant_val early
         plant_stock_df = stock_greater_zero.groupby('Plant', as_index=False)['Stock Value'].sum()
         total_plant_val = plant_stock_df['Stock Value'].sum()
-        total_plant_val_m = total_plant_val / 1e6
+        total_plant_val_m = total_plant_val
 
         # Add a KPI card to show "total_plant_val" with 2 decimals in Million aligned to the left, before the toggles
         st.markdown(
